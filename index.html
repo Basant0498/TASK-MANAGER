@@ -1,0 +1,508 @@
+<!DOCTYPE>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create By Basant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div>
+          <strong>Create By Basant</strong>
+          <span>Task Management</span>
+        </div>
+      </div>
+      <h2>Employee Login</h2>
+      <form id="loginForm">
+        <label>
+          Login ID
+          <input id="loginId" required placeholder="Enter door name" autocomplete="username">
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" required placeholder="Enter password" autocomplete="current-password">
+        </label>
+        <button type="submit" class="primary-button login-button">Login</button>
+      </form>
+      <button class="forgot-button" id="forgotPasswordButton">Forgot Password?</button>
+      <p class="login-help">Default password: <strong>Task@123</strong></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="forgotModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Generate New Password</h3>
+        <button class="icon-button" id="closeForgotModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="forgotForm">
+        <label>
+          Login ID
+          <input id="forgotLoginId" required placeholder="Door name">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelForgotModal">Cancel</button>
+          <button type="submit" class="primary-button">Generate Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <button class="close-sidebar" id="closeSidebar" aria-label="Close menu">&times;</button>
+      <div>
+        <strong>Create By Basant</strong>
+        <span>Task Management</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item" data-page="Dashboard">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item active" data-page="Delegation">
+        <svg viewBox="0 0 24 24"><path d="M8 7V3h8v4H8Zm-2 2h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Zm4 3v2h4v-2h-4Z"/></svg>
+        <span>Delegation</span>
+        <b class="nav-count" id="navCount">3</b>
+      </button>
+      <button class="nav-item" data-page="Checklist">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4l-2-2-8 8-3-3-2 2 5 5L9 11ZM3 3h4v4H3V3Zm0 7h4v4H3v-4Zm0 7h4v4H3v-4Z"/></svg>
+        <span>Checklist</span>
+      </button>
+      <button class="nav-item" data-page="Help Ticket">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.07-7.25-.9.92A3.5 3.5 0 0 0 13 15h-2v-.5c0-.8.32-1.56.88-2.12l1.24-1.26A1.99 1.99 0 1 0 9.76 9.5H8a4 4 0 1 1 7.07 2.25Z"/></svg>
+        <span>Help Ticket</span>
+      </button>
+      <button class="nav-item" data-page="Support Ticket">
+        <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10 10 10 0 0 1-10 10ZM11 7h2v6h-2V7Zm0 8h2v2h-2v-2Z"/></svg>
+        <span>Support Ticket</span>
+      </button>
+      <button class="nav-item" data-page="Additional Feature">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-7 15h-2v-2H8v-2h2v-2h2v2h2v2h-2v2Zm5-7h-8V9h8v2Z"/></svg>
+        <span>Additional Feature</span>
+      </button>
+      <button class="nav-item" data-page="WorkList">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm2 2h8v2H8V8Zm0 4h8v2H8v-2Z"/></svg>
+        <span>WorkList</span>
+      </button>
+      <button class="nav-item" data-page="Training">
+        <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6 9.27V16c0 2.21 2.69 4 6 4s6-1.79 6-4v-3.73l-6 3.27-6-3.27Z"/></svg>
+        <span>Training</span>
+      </button>
+      <button class="nav-item" data-page="WhatsApp Group">
+        <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.59 5.96L.03 24l6.25-1.64a11.9 11.9 0 0 0 5.77 1.47h.01C18.64 23.83 24 18.48 24 11.91a11.8 11.8 0 0 0-3.48-8.43Zm-8.47 18.3a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.23-.37A9.86 9.86 0 1 1 12.05 21.78Zm5.42-7.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+        <span>WhatsApp Group</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="system-dot"></div>
+      <span>v2.1.0</span>
+      <span class="dot">•</span>
+      <span>© 2026</span>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+      </button>
+      <div class="title-block">
+        <h1>Task Management</h1>
+        <p>Monitor all tasks assigned to you</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="status"><i></i> Active</div>
+        <button class="profile" id="profileButton">
+          <span class="avatar">B</span>
+          <span>Basant</span>
+          <small class="admin-badge">Admin</small>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5H7Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="ticker" aria-label="Announcements">
+      <div class="ticker-track" id="calendarTicker"></div>
+    </div>
+
+    <main class="main">
+      <section id="delegationView">
+        <div class="page-heading">
+          <h2>Delegation Tasks</h2>
+          <button class="primary-button" id="newTaskButton">
+            <svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2V5Zm-6 6h14v2H5v-2Z"/></svg>
+            New Task
+          </button>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="pending">Pending / Shifted</button>
+          <button class="tab" data-tab="completed">Completed</button>
+        </div>
+
+        <section class="task-list" id="taskList" aria-live="polite"></section>
+      </section>
+
+      <section id="dashboardView" hidden>
+        <div class="dashboard-top">
+          <div>
+            <h2>Dashboard</h2>
+            <p id="dashboardDateRange">Current period</p>
+          </div>
+          <div class="dashboard-filters">
+            <select class="dashboard-filter" id="dashboardDoor" aria-label="Dashboard door">
+              <option value="All Doors">All Doors</option>
+              <option value="Basant">Basant</option>
+              <option value="Jasmin">Jasmin</option>
+              <option value="Amit Sharma">Amit Sharma</option>
+              <option value="Neha Singh">Neha Singh</option>
+              <option value="Rahul Verma">Rahul Verma</option>
+              <option value="Priya Kapoor">Priya Kapoor</option>
+              <option value="Sunil Kumar">Sunil Kumar</option>
+              <option value="Anjali Sharma">Anjali Sharma</option>
+              <option value="Manoj Gupta">Manoj Gupta</option>
+              <option value="Pooja Singh">Pooja Singh</option>
+              <option value="Vikram Patel">Vikram Patel</option>
+            </select>
+            <select class="dashboard-filter" id="dashboardMonth" aria-label="Dashboard month">
+              <option value="0">Jan</option>
+              <option value="1">Feb</option>
+              <option value="2">Mar</option>
+              <option value="3">Apr</option>
+              <option value="4">May</option>
+              <option value="5">Jun</option>
+              <option value="6">Jul</option>
+              <option value="7">Aug</option>
+              <option value="8">Sep</option>
+              <option value="9">Oct</option>
+              <option value="10">Nov</option>
+              <option value="11">Dec</option>
+            </select>
+            <select class="dashboard-filter" id="dashboardWeek" aria-label="Dashboard week">
+              <option value="1">W1</option>
+              <option value="2">W2</option>
+              <option value="3">W3</option>
+              <option value="4">W4</option>
+              <option value="5">W5</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="dashboard-panel-head">
+            <strong>Basant</strong>
+            <div>
+              <button class="link-button">Your Dashboard</button>
+              <button class="required-button">EM Required</button>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="metric-card">
+              <h3>Delegation</h3>
+              <div class="metric-grid">
+                <div class="metric navy"><span>Total Work</span><strong id="metricTotal">0</strong></div>
+                <div class="metric teal"><span>Completed</span><strong id="metricCompleted">0</strong></div>
+                <div class="metric cyan"><span>On Time</span><strong id="metricOnTime">0</strong></div>
+                <div class="metric orange"><span>Pending</span><strong id="metricPending">0</strong></div>
+                <div class="metric purple"><span>Pending %</span><strong id="metricPendingPercent">0%</strong></div>
+                <div class="metric red"><span>Delay %</span><strong id="metricDelay">0%</strong></div>
+              </div>
+              <div class="score-row"><span>Delegation Score</span><strong id="metricScore">0%</strong></div>
+            </article>
+
+            <article class="metric-card">
+              <h3>Without Delegation</h3>
+              <div class="metric-grid">
+                <div class="metric navy"><span>Total Work</span><strong id="noneTotal">0</strong></div>
+                <div class="metric teal"><span>Completed</span><strong id="noneCompleted">0</strong></div>
+                <div class="metric cyan"><span>On Time</span><strong id="noneOnTime">0</strong></div>
+                <div class="metric orange"><span>Pending</span><strong id="nonePending">0</strong></div>
+                <div class="metric purple"><span>Pending %</span><strong id="nonePendingPercent">0%</strong></div>
+                <div class="metric red"><span>Delay %</span><strong id="noneDelay">0%</strong></div>
+              </div>
+              <div class="score-row"><span>Without Delegation Score</span><strong id="noneScore">0%</strong></div>
+            </article>
+
+            <article class="metric-card">
+              <h3>Overall</h3>
+              <div class="metric-grid">
+                <div class="metric navy"><span>Total Work</span><strong id="overallTotal">0</strong></div>
+                <div class="metric teal"><span>Completed</span><strong id="overallCompleted">0</strong></div>
+                <div class="metric cyan"><span>On Time</span><strong id="overallOnTime">0</strong></div>
+                <div class="metric orange"><span>Pending</span><strong id="overallPending">0</strong></div>
+                <div class="metric purple"><span>Pending %</span><strong id="overallPendingPercent">0%</strong></div>
+                <div class="metric red"><span>Delay %</span><strong id="overallDelay">0%</strong></div>
+              </div>
+              <div class="score-row"><span>Overall Score</span><strong id="overallScore">0%</strong></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklistView" hidden>
+        <div class="checklist-heading">
+          <h2>Checklist</h2>
+          <button class="primary-button" id="newChecklistButton">+ Add Checklist</button>
+        </div>
+        <div class="checklist-tabs" role="tablist">
+          <button class="checklist-tab" data-frequency="pending">Pending</button>
+          <button class="checklist-tab" data-frequency="daily">Daily</button>
+          <button class="checklist-tab active" data-frequency="weekly">Weekly</button>
+          <button class="checklist-tab" data-frequency="monthly">Monthly</button>
+          <button class="checklist-tab" data-frequency="yearly">Yearly</button>
+        </div>
+        <section class="checklist-list" id="checklistList" aria-live="polite"></section>
+      </section>
+
+      <section id="helpTicketView" hidden>
+        <div class="ticket-heading">
+          <h2>Help Tickets</h2>
+          <button class="primary-button" id="newHelpTicket">+ New Ticket</button>
+        </div>
+        <div class="ticket-list" id="helpTicketList"></div>
+      </section>
+
+      <section id="supportTicketView" hidden>
+        <div class="ticket-heading">
+          <h2>Support Tickets</h2>
+          <button class="primary-button" id="newSupportTicket">+ New Ticket</button>
+        </div>
+        <div class="ticket-list" id="supportTicketList"></div>
+      </section>
+
+      <section id="worklistView" hidden>
+        <div class="worklist-heading">
+          <div>
+            <h2>My Worklist</h2>
+            <p id="worklistSubtitle">Welcome, Basant · 0 worklists</p>
+          </div>
+          <div class="worklist-actions">
+            <button class="primary-button" id="addWorklistButton">+ Add</button>
+            <label class="bulk-upload-button" for="bulkWorklistUpload">Bulk Upload</label>
+            <input id="bulkWorklistUpload" type="file" accept=".csv,text/csv" hidden>
+            <button class="excel-button" id="downloadWorklistExcel">Download Excel</button>
+            <button class="pdf-button" id="downloadWorklistPdf">Download PDF</button>
+          </div>
+        </div>
+        <div class="worklist-search">
+          <span>Search</span>
+          <input id="worklistSearch" type="search" placeholder="Search worklists...">
+        </div>
+        <div class="worklist-empty" id="worklistEmpty">
+          <p>No worklists found</p>
+          <button id="createFirstWorklist">Create your first worklist</button>
+        </div>
+        <div class="worklist-list" id="worklistList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create New Task</h3>
+        <button class="icon-button" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="taskForm">
+        <label>
+          Task Name
+          <input id="taskTitle" required maxlength="180" placeholder="Task Name">
+        </label>
+        <label>
+          Plan Date
+          <input id="taskDeadline" type="date" required>
+        </label>
+        <label>
+          Assign By
+          <select id="taskAssignee" required>
+            <option value="Basant">Basant</option>
+            <option value="Jasmin">Jasmin</option>
+            <option value="Amit Sharma">Amit Sharma</option>
+            <option value="Neha Singh">Neha Singh</option>
+            <option value="Rahul Verma">Rahul Verma</option>
+            <option value="Priya Kapoor">Priya Kapoor</option>
+            <option value="Sunil Kumar">Sunil Kumar</option>
+            <option value="Anjali Sharma">Anjali Sharma</option>
+            <option value="Manoj Gupta">Manoj Gupta</option>
+            <option value="Pooja Singh">Pooja Singh</option>
+            <option value="Vikram Patel">Vikram Patel</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-button">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checklistModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checklistModalTitle">
+      <div class="modal-header">
+        <h3 id="checklistModalTitle">Add Checklist Task</h3>
+        <button class="icon-button" id="closeChecklistModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="checklistForm">
+        <label>
+          Door / Employee
+          <select id="checklistDoor" required>
+            <option value="Basant">Basant</option>
+            <option value="Jasmin">Jasmin</option>
+            <option value="Amit Sharma">Amit Sharma</option>
+            <option value="Neha Singh">Neha Singh</option>
+            <option value="Rahul Verma">Rahul Verma</option>
+            <option value="Priya Kapoor">Priya Kapoor</option>
+            <option value="Sunil Kumar">Sunil Kumar</option>
+            <option value="Anjali Sharma">Anjali Sharma</option>
+            <option value="Manoj Gupta">Manoj Gupta</option>
+            <option value="Pooja Singh">Pooja Singh</option>
+            <option value="Vikram Patel">Vikram Patel</option>
+          </select>
+        </label>
+        <label>
+          Checklist Name
+          <input id="checklistTitle" required maxlength="180" placeholder="Checklist task name">
+        </label>
+        <label>
+          Frequency
+          <select id="checklistFrequency" required>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </label>
+        <label id="weeklyDayField">
+          Weekly Day
+          <select id="checklistWeekday">
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4">Thursday</option>
+            <option value="5">Friday</option>
+            <option value="6">Saturday</option>
+            <option value="0">Sunday</option>
+          </select>
+        </label>
+        <label id="monthlyDayField">
+          Monthly Date
+          <input id="checklistMonthDay" type="number" min="1" max="31" value="5">
+        </label>
+        <label>
+          Start Date
+          <input id="checklistStartDate" type="date" required>
+        </label>
+        <label>
+          End Date
+          <input id="checklistEndDate" type="date" required>
+        </label>
+        <label>
+          Active
+          <select id="checklistActive" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelChecklistModal">Cancel</button>
+          <button type="submit" class="primary-button">Save Checklist</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="worklistModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="worklistModalTitle">
+      <div class="modal-header">
+        <h3 id="worklistModalTitle">Create Worklist</h3>
+        <button class="icon-button" id="closeWorklistModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="worklistForm">
+        <label>
+          Worklist Name
+          <input id="worklistName" required maxlength="180" placeholder="Enter worklist name">
+        </label>
+        <label>
+          Description
+          <textarea id="worklistDescription" maxlength="500" placeholder="Optional description"></textarea>
+        </label>
+        <label>
+          Door / Employee
+          <select id="worklistDoor" required>
+            <option value="Basant">Basant</option>
+            <option value="Jasmin">Jasmin</option>
+            <option value="Amit Sharma">Amit Sharma</option>
+            <option value="Neha Singh">Neha Singh</option>
+            <option value="Rahul Verma">Rahul Verma</option>
+            <option value="Priya Kapoor">Priya Kapoor</option>
+            <option value="Sunil Kumar">Sunil Kumar</option>
+            <option value="Anjali Sharma">Anjali Sharma</option>
+            <option value="Manoj Gupta">Manoj Gupta</option>
+            <option value="Pooja Singh">Pooja Singh</option>
+            <option value="Vikram Patel">Vikram Patel</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelWorklistModal">Cancel</button>
+          <button type="submit" class="primary-button">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ticketModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+      <div class="modal-header">
+        <h3 id="ticketModalTitle">Create Ticket</h3>
+        <button class="icon-button" id="closeTicketModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="ticketForm">
+        <label>
+          Door / Employee
+          <select id="ticketDoor" required>
+            <option value="Basant">Basant</option>
+            <option value="Jasmin">Jasmin</option>
+            <option value="Amit Sharma">Amit Sharma</option>
+            <option value="Neha Singh">Neha Singh</option>
+            <option value="Rahul Verma">Rahul Verma</option>
+            <option value="Priya Kapoor">Priya Kapoor</option>
+            <option value="Sunil Kumar">Sunil Kumar</option>
+            <option value="Anjali Sharma">Anjali Sharma</option>
+            <option value="Manoj Gupta">Manoj Gupta</option>
+            <option value="Pooja Singh">Pooja Singh</option>
+            <option value="Vikram Patel">Vikram Patel</option>
+          </select>
+        </label>
+        <label>
+          Ticket Subject
+          <input id="ticketSubject" required maxlength="180" placeholder="Ticket subject">
+        </label>
+        <label>
+          Details
+          <textarea id="ticketDetails" maxlength="500" placeholder="Describe the issue"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelTicketModal">Cancel</button>
+          <button type="submit" class="primary-button">Create Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
